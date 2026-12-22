@@ -1,0 +1,568 @@
+[
+    {
+        "id": 1,
+        "name": "Dr. Ajay Yadav",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Communication Engineering/AI/Embedded System/IOT.",
+        "expertise": [
+            "Communication Engineering",
+            "AI",
+            "Embedded System",
+            "IOT"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Ajay_Yadav.png",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-ajay-yadav/"
+    },
+    {
+        "id": 2,
+        "name": "Dr. Varun Vyas",
+        "role": "Business & Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Engineering & Applied Sciences",
+        "category": "Business & Technical Mentor",
+        "bio": "Business & Technical Mentor at Bennett University guiding startups and student innovators in Biomaterials, Sensor Fabrication, Biosensors & Diagnostics, Implantable devices, Product  Design and Development (ergonomics).",
+        "expertise": [
+            "Biomaterials",
+            "Sensor Fabrication",
+            "Biosensors & Diagnostics",
+            "Implantable devices"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Varun_Vyas.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-varun-vyas/"
+    },
+    {
+        "id": 3,
+        "name": "Dr. Ankit Kumar Pandey",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Engineering & Applied Sciences",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Electronics and Communication, Sensor Tech..",
+        "expertise": [
+            "Electronics and Communication",
+            "Sensor Tech."
+        ],
+        "image": "/assets/HUM Club/images/Dr_Ankit_Kumar_Pandey.png",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-ankit-kumar-pandey/"
+    },
+    {
+        "id": 4,
+        "name": "Dr. Deepali Atheaya",
+        "role": "Business & Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Management",
+        "category": "Business & Technical Mentor",
+        "bio": "Business & Technical Mentor at Bennett University guiding startups and student innovators in Solar-thermal technologies, heat and mass transfer, economics of renewable energy.",
+        "expertise": [
+            "Solar-thermal technologies",
+            "heat and mass transfer",
+            "economics of renewable energy"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Deepali_Atheaya.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-deepali-atheaya/"
+    },
+    {
+        "id": 5,
+        "name": "Dr. Jiyaul Mustafa",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Engineering & Applied Sciences",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Mechanical Engineering.",
+        "expertise": [
+            "Mechanical Engineering"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Jiyaul_Mustafa.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-jiyaul-mustafa/"
+    },
+    {
+        "id": 6,
+        "name": "Dr.Kaushal Bhardwaj",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Engineering & Applied Sciences",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Image Processing, AI, ML, Remote Sensor.",
+        "expertise": [
+            "Image Processing",
+            "AI",
+            "ML",
+            "Remote Sensor"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Kaushal_Bhardwaj.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/kaushal-bhardwaj/"
+    },
+    {
+        "id": 7,
+        "name": "Dr. Mandeep Mittal",
+        "role": "Business Mentor",
+        "organization": "Bennett University",
+        "department": "School of Management",
+        "category": "Business Mentor",
+        "bio": "Business Mentor at Bennett University guiding startups and student innovators in Inventory Control and Management, Supply Chain Management.",
+        "expertise": [
+            "Inventory Control and Management",
+            "Supply Chain Management"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Mandeep_Mittal.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-mandeep-mittal/"
+    },
+    {
+        "id": 8,
+        "name": "Dr. Richa Golash",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in AI, ML and Deep learning.",
+        "expertise": [
+            "AI",
+            "ML and Deep learning"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Richa_Golash.jpg",
+        "profile_url": "https://www.bennett.edu.in/centre-staff/dr-richa-golash/"
+    },
+    {
+        "id": 9,
+        "name": "Dr. Riti Kushwaha",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Engineering & Applied Sciences",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Biometric, Machine Learning, Pattern Recognition, Deep Learning.",
+        "expertise": [
+            "Biometric",
+            "Machine Learning",
+            "Pattern Recognition",
+            "Deep Learning"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Riti_Kushwaha.png",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-riti-kushwaha/"
+    },
+    {
+        "id": 10,
+        "name": "Dr. Rohan Katti",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Engineering & Applied Sciences",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Electronics and Communication Internet of Things, Sensors, Photonics Wireless, Optical Communications..",
+        "expertise": [
+            "Electronics and Communication Internet of Things",
+            "Sensors",
+            "Photonics Wireless",
+            "Optical Communications."
+        ],
+        "image": "/assets/HUM Club/images/Dr_Rohan_Katti.png",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-rohan-katti/"
+    },
+    {
+        "id": 11,
+        "name": "Dr. Umesh Gupta",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in AI/ Machine learning.",
+        "expertise": [
+            "AI",
+            "Machine learning"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Umesh_Gupta.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-umesh-gupta/"
+    },
+    {
+        "id": 12,
+        "name": "Dr. Vaishali Verma",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in DNA technology, protein expression and purification and development of antibody-based tests for immunodiagnostics..",
+        "expertise": [
+            "DNA technology",
+            "protein expression and purification and development of antibody-based tests for immunodiagnostics."
+        ],
+        "image": "/assets/HUM Club/images/Dr_Vaishali_Verma.png",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-vaishali-verma/"
+    },
+    {
+        "id": 13,
+        "name": "Dr. Manoj Sharma",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in AI.",
+        "expertise": [
+            "AI"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Manoj_Sharma.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/me-manoj-sharma/"
+    },
+    {
+        "id": 14,
+        "name": "Dr. Vikas Kumar Jain",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Artificial Intelligence, Remote Sensing applications.",
+        "expertise": [
+            "Artificial Intelligence",
+            "Remote Sensing applications"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Vikas_Kumar_Jain.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-vikas-kumar-jain-2/"
+    },
+    {
+        "id": 15,
+        "name": "Dr. Dinesh Kumar",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Artificial Intelligence, Remote Sensing applications.",
+        "expertise": [
+            "Artificial Intelligence",
+            "Remote Sensing applications"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Dinesh_Kumar.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-dinesh-kumar/"
+    },
+    {
+        "id": 16,
+        "name": "Dr. Keshav Jha",
+        "role": "Business Mentor",
+        "organization": "Bennett University",
+        "department": "School of Law",
+        "category": "Business Mentor",
+        "bio": "Business Mentor at Bennett University guiding startups and student innovators in Interpretation of Statutes.",
+        "expertise": [
+            "Interpretation of Statutes"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Keshav_Jha.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-keshav-jha/"
+    },
+    {
+        "id": 17,
+        "name": "Dr. Manoj Pareek",
+        "role": "Business Mentor",
+        "organization": "Bennett University",
+        "department": "School of Management",
+        "category": "Business Mentor",
+        "bio": "Business Mentor at Bennett University guiding startups and student innovators in Healthcare Financing, Health Economics, Insurance and Risk Management.",
+        "expertise": [
+            "Healthcare Financing",
+            "Health Economics",
+            "Insurance and Risk Management"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Manoj_Pareek.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-manoj-pareek/"
+    },
+    {
+        "id": 18,
+        "name": "Mr. Nishi Bibhu",
+        "role": "Business Mentor",
+        "organization": "Bennett University",
+        "department": "School of Law",
+        "category": "Business Mentor",
+        "bio": "Business Mentor at Bennett University guiding startups and student innovators in Corporate Laws (Company Law, Mergers, investment laws, Competition Law, Insolvency law and Corporate Policies).",
+        "expertise": [
+            "Corporate Laws (Company Law",
+            "Mergers",
+            "investment laws",
+            "Competition Law"
+        ],
+        "image": "/assets/HUM Club/images/Mr_Nishi_Bibhu.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/me-nishi-kant-bibhu/"
+    },
+    {
+        "id": 19,
+        "name": "Dr. Ruchir Singh",
+        "role": "Business Mentor",
+        "organization": "Bennett University",
+        "department": "School of Law",
+        "category": "Business Mentor",
+        "bio": "Business Mentor at Bennett University guiding startups and student innovators in Intellectual Property Laws and Criminal Jurisprudence.",
+        "expertise": [
+            "Intellectual Property Laws and Criminal Jurisprudence"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Ruchir_Singh.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-ruchir-singh/"
+    },
+    {
+        "id": 20,
+        "name": "Dr. Sangeeta Shukla",
+        "role": "Business Mentor",
+        "organization": "Bennett University",
+        "department": "Times School of Media & Management",
+        "category": "Business Mentor",
+        "bio": "Business Mentor at Bennett University guiding startups and student innovators in Managerial Communication, Intercultural Communication, Leadership Communication, Gender and Communication Styles, Corporate Communication.",
+        "expertise": [
+            "Managerial Communication",
+            "Intercultural Communication",
+            "Leadership Communication",
+            "Gender and Communication Styles"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Sangeeta_Shukla.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/sangeeta-shukla/"
+    },
+    {
+        "id": 21,
+        "name": "Dr. Nidhi Sinha",
+        "role": "Business Mentor",
+        "organization": "Bennett University",
+        "department": "Times School of Media & Management",
+        "category": "Business Mentor",
+        "bio": "Business Mentor at Bennett University guiding startups and student innovators in Marketing and Communication.",
+        "expertise": [
+            "Marketing and Communication"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Nidhi_Sinha.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-nidhi-sinha/"
+    },
+    {
+        "id": 22,
+        "name": "Mr. Himangna Roy",
+        "role": "Business Mentor",
+        "organization": "Bennett University",
+        "department": "Times School of Media & Management",
+        "category": "Business Mentor",
+        "bio": "Business Mentor at Bennett University guiding startups and student innovators in Marketing.",
+        "expertise": [
+            "Marketing"
+        ],
+        "image": "/assets/HUM Club/images/Mr_Himangna_Roy.webp",
+        "profile_url": ""
+    },
+    {
+        "id": 23,
+        "name": "Dr. Anuj Kumar Bharti",
+        "role": "Business & Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Business & Technical Mentor",
+        "bio": "Business & Technical Mentor at Bennett University guiding startups and student innovators in Data Analysis, Medical Informatics.",
+        "expertise": [
+            "Data Analysis",
+            "Medical Informatics"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Anuj_Kumar_Bharti.png",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-anuj-kumar-bharti/"
+    },
+    {
+        "id": 24,
+        "name": "Dr. Ashutosh Srivastava",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Engineering & Applied Sciences",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Solar cell materials and device.",
+        "expertise": [
+            "Solar cell materials and device"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Ashutosh_Srivastava.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-ashutosh-srivastava/"
+    },
+    {
+        "id": 25,
+        "name": "Dr. Brijendra Pratap Singh",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Artificial Intelligence and its applications in Cyber Security.",
+        "expertise": [
+            "Artificial Intelligence and its applications in Cyber Security"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Brijendra_Pratap_Singh.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-brijendra-pratap-singh/"
+    },
+    {
+        "id": 26,
+        "name": "Dr. Gyandeep Chaudhary",
+        "role": "Business Mentor",
+        "organization": "Bennett University",
+        "department": "School of Law",
+        "category": "Business Mentor",
+        "bio": "Business Mentor at Bennett University guiding startups and student innovators in Company Law Corporate Relations.",
+        "expertise": [
+            "Company Law Corporate Relations"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Gyandeep_Chaudhary.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-gyandeep-chaudhary/"
+    },
+    {
+        "id": 27,
+        "name": "Dr. Gyanesh Kumar Sinha",
+        "role": "Business & Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Management",
+        "category": "Business & Technical Mentor",
+        "bio": "Business & Technical Mentor at Bennett University guiding startups and student innovators in Water Resource Management Sustainable supply chain and logistics management.",
+        "expertise": [
+            "Water Resource Management Sustainable supply chain and logistics management"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Gyanesh_Kumar_Sinha.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-gyanesh-kumar-sinha/"
+    },
+    {
+        "id": 28,
+        "name": "Dr. Krishnendu Ghosh",
+        "role": "Business Mentor",
+        "organization": "Bennett University",
+        "department": "School of Management",
+        "category": "Business Mentor",
+        "bio": "Business Mentor at Bennett University guiding startups and student innovators in Accounting & Finance.",
+        "expertise": [
+            "Accounting & Finance"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Krishnendu_Ghosh.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-krishnendu-ghosh/"
+    },
+    {
+        "id": 29,
+        "name": "Dr. Navneet Pratap Singh",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Numerical Linear Algebra, Model Order Reduction & Optimization, Machine Learning, Object-detection, Algorithm Analysis.",
+        "expertise": [
+            "Numerical Linear Algebra",
+            "Model Order Reduction & Optimization",
+            "Machine Learning",
+            "Object-detection"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Navneet_Pratap_Singh.png",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-navneet-pratap-singh/"
+    },
+    {
+        "id": 30,
+        "name": "Dr. Nikhil Srivastava",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Numerical Analysis, Partial Differential equations, differential quadrature method, Radial basis functions.",
+        "expertise": [
+            "Numerical Analysis",
+            "Partial Differential equations",
+            "differential quadrature method",
+            "Radial basis functions"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Nikhil_Srivastava.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-nikhil-srivastava/"
+    },
+    {
+        "id": 31,
+        "name": "Dr. Nitin Arvind Shelke",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "Times School of Media & Management",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in ML, Deep Learning, Multimedia Security, NLP.",
+        "expertise": [
+            "ML",
+            "Deep Learning",
+            "Multimedia Security",
+            "NLP"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Nitin_Arvind_Shelke.png",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-nitin-arvind-shelke/"
+    },
+    {
+        "id": 32,
+        "name": "Dr. Rohit Kumar Kaliyar",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Big Data Analytics (AI), Data Security and Privacy.",
+        "expertise": [
+            "Big Data Analytics (AI)",
+            "Data Security and Privacy"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Rohit_Kumar_Kaliyar.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-rohit-kumar-kaliyar/"
+    },
+    {
+        "id": 33,
+        "name": "Dr. Saurabh Rana",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Access Control Authentication and Quantum Cryptography.",
+        "expertise": [
+            "Access Control Authentication and Quantum Cryptography"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Saurabh_Rana.png",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-saurabh-rana/"
+    },
+    {
+        "id": 34,
+        "name": "Dr. Sonal Kukreja Bhardwaj",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Image Processing Visual Cryptography Computer Vision Image Security, Copyright Protection and Authentication of Digital Image.",
+        "expertise": [
+            "Image Processing Visual Cryptography Computer Vision Image Security",
+            "Copyright Protection and Authentication of Digital Image"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Sonal_Kukreja_Bhardwaj.png",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-sonal-kukreja-bhardwaj/"
+    },
+    {
+        "id": 35,
+        "name": "Dr. Tapas Badal",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor at Bennett University guiding startups and student innovators in Activity Analysis in surveillance videos Image Processing and Pattern Recognition AI & Machine Learning.",
+        "expertise": [
+            "Activity Analysis in surveillance videos Image Processing and Pattern Recognition AI & Machine Learning"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Tapas_Badal.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-tapas-badal/"
+    },
+    {
+        "id": 36,
+        "name": "Dr. Tilak Jha",
+        "role": "Business Mentor",
+        "organization": "Bennett University",
+        "department": "Times School of Media & Management",
+        "category": "Business Mentor",
+        "bio": "Business Mentor at Bennett University guiding startups and student innovators in Media, health, hospitality, education, urbanisation and transportation.",
+        "expertise": [
+            "Media",
+            "health",
+            "hospitality",
+            "education"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Tilak_Jha.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-tilak-jha/"
+    },
+    {
+        "id": 37,
+        "name": "Dr. Pratyush Pranav",
+        "role": "Technical Mentor",
+        "organization": "Bennett University",
+        "department": "School of Computer Science & Engineering",
+        "category": "Technical Mentor",
+        "bio": "Technical Mentor and academic advisor guiding student innovators and entrepreneurial ventures at Bennett University.",
+        "expertise": [
+            "Faculty Mentor",
+            "Research & Innovation"
+        ],
+        "image": "/assets/HUM Club/images/Dr_Pratyush_Pranav.jpg",
+        "profile_url": "https://www.bennett.edu.in/faculties/dr-pratyush-pranav/"
+    }
+]

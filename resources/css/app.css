@@ -1,0 +1,347 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Proportional desktop scaling so 90%–125% PC/laptop DPI settings fit 100% consistently without overflowing */
+@media (min-width: 1024px) {
+  html {
+    font-size: clamp(13.5px, 0.833333vw, 18px);
+  }
+}
+
+/* ── Hide scrollbar globally (keeps scroll functionality) ── */
+* {
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE / Edge */
+}
+*::-webkit-scrollbar {
+  display: none;                /* Chrome / Safari / Opera */
+}
+
+/* ── Custom Scrollbar (Overrides Global Hidden Scrollbar) ── */
+.custom-scrollbar {
+  scrollbar-width: thin !important;
+  scrollbar-color: #d4d4d8 transparent !important; /* zinc-300 */
+}
+.custom-scrollbar::-webkit-scrollbar {
+  display: block !important;
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #d4d4d8;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #003087;
+}
+/* Dark Mode Scrollbar */
+.dark .custom-scrollbar {
+  scrollbar-color: #3f3f46 transparent !important; /* zinc-700 */
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #3f3f46;
+  border-radius: 10px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #60a5fa;
+}
+
+/* ── Content Box Hover Scrollbar (Reveals on Pointer Hover) ── */
+.scroll-on-hover {
+  overflow-y: auto;
+  scrollbar-width: thin !important;
+  scrollbar-color: transparent transparent !important;
+  transition: scrollbar-color 0.2s ease;
+}
+.scroll-on-hover:hover {
+  scrollbar-color: #d4d4d8 transparent !important;
+}
+.scroll-on-hover::-webkit-scrollbar {
+  display: block !important;
+  width: 4px;
+}
+.scroll-on-hover::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-on-hover::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+.scroll-on-hover:hover::-webkit-scrollbar-thumb {
+  background-color: #d4d4d8;
+}
+.scroll-on-hover::-webkit-scrollbar-thumb:hover {
+  background-color: #003087;
+}
+
+/* Dark mode for scroll-on-hover */
+.dark .scroll-on-hover:hover {
+  scrollbar-color: #52525b transparent !important;
+}
+.dark .scroll-on-hover:hover::-webkit-scrollbar-thumb {
+  background-color: #52525b;
+}
+.dark .scroll-on-hover::-webkit-scrollbar-thumb:hover {
+  background-color: #60a5fa;
+}
+
+/* ── Program Cards Dedicated Visible Vertical Scrollbar ── */
+.program-card-scrollbar {
+  overflow-y: scroll !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #003087 #f1f1f4 !important;
+}
+.program-card-scrollbar::-webkit-scrollbar {
+  display: block !important;
+  width: 5px !important;
+}
+.program-card-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f4 !important;
+  border-radius: 4px;
+}
+.program-card-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #003087 !important;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+.program-card-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #C41230 !important;
+}
+
+/* Dark mode for program-card-scrollbar */
+.dark .program-card-scrollbar {
+  scrollbar-color: #3b82f6 #27272a !important;
+}
+.dark .program-card-scrollbar::-webkit-scrollbar-track {
+  background: #27272a !important;
+}
+.dark .program-card-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #3b82f6 !important;
+}
+.dark .program-card-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #C41230 !important;
+}
+
+/* ── Infinite marquee ticker ── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-wrapper {
+  overflow: hidden;
+  position: relative;
+}
+
+/* Fade edges */
+.marquee-wrapper::before,
+.marquee-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 10;
+  pointer-events: none;
+}
+.marquee-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, #003087, transparent);
+}
+.marquee-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, #003087, transparent);
+}
+
+/* Premium priority list item slide-in hover effect */
+.priority-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+.priority-btn::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  z-index: 1;
+  transition: height 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.priority-btn:hover::after,
+.priority-btn.active::after {
+  height: 100%;
+}
+
+/* Color theme mappings for items */
+.priority-btn-0 {
+  border-left: 10px solid #3498db !important;
+}
+.priority-btn-0::after {
+  background-color: #3498db;
+}
+
+.priority-btn-1 {
+  border-left: 10px solid #ffd071 !important;
+}
+.priority-btn-1::after {
+  background-color: #ffd071;
+}
+
+.priority-btn-2 {
+  border-left: 10px solid #f0776c !important;
+}
+.priority-btn-2::after {
+  background-color: #f0776c;
+}
+
+.priority-btn-3 {
+  border-left: 10px solid #1abc9c !important;
+}
+.priority-btn-3::after {
+  background-color: #1abc9c;
+}
+
+.priority-btn-4 {
+  border-left: 10px solid #9b59b6 !important;
+}
+.priority-btn-4::after {
+  background-color: #9b59b6;
+}
+
+/* Transition styles for text and icons inside */
+.priority-btn:hover,
+.priority-btn.active {
+  border-color: transparent;
+  color: #ffffff !important;
+}
+
+.priority-btn .arrow-icon-wrapper {
+  transition: all 0.3s ease;
+}
+
+.priority-btn:hover .arrow-icon-wrapper,
+.priority-btn.active .arrow-icon-wrapper {
+  background-color: rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+  transform: scale(1.05);
+}
+
+/* Premium priority list row slide-in hover effect */
+.priority-row {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.priority-row::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  z-index: 0;
+  transition: height 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.priority-row:hover::after,
+.priority-row.active::after {
+  height: 100%;
+}
+
+.priority-row-0::after {
+  background-color: #2563eb; /* Royal Blue */
+}
+.priority-row-1::after {
+  background-color: #f59e0b; /* Sophisticated Amber Gold */
+}
+.priority-row-2::after {
+  background-color: #e11d48; /* Premium Rose Crimson */
+}
+.priority-row-3::after {
+  background-color: #0d9488; /* Emerald Teal */
+}
+.priority-row-4::after {
+  background-color: #7c3aed; /* Deep Violet Purple */
+}
+
+/* Active and hover text adjustments */
+.priority-row:hover,
+.priority-row.active {
+  color: #ffffff !important;
+}
+
+.priority-row:hover span,
+.priority-row.active span {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.priority-row:hover h3,
+.priority-row.active h3 {
+  color: #ffffff !important;
+}
+
+.priority-row:hover p,
+.priority-row.active p {
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Specific readability override for Amber Gold Row (Row 1) to keep text high contrast */
+.priority-row-1:hover,
+.priority-row-1.active {
+  color: #0f172a !important; /* slate-900 */
+}
+.priority-row-1:hover h3,
+.priority-row-1.active h3 {
+  color: #0f172a !important;
+}
+.priority-row-1:hover p,
+.priority-row-1.active p {
+  color: #1e293b !important; /* slate-800 */
+}
+.priority-row-1:hover span,
+.priority-row-1.active span {
+  color: #334155 !important; /* slate-700 */
+}
+
+/* ── Academic Programme Cards ── */
+.program-academic-card {
+  border-radius: 0px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.program-academic-card:hover {
+  transform: translateY(-8px);
+}
+
+

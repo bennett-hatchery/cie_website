@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+      - "5173:5173"
+    environment:
+      - APP_ENV=local
+    command: >
+      bash -c "if [ ! -f .env ]; then cp .env.example .env; fi
+      && composer install
+      && npm install
+      && php artisan key:generate
+      && npx concurrently -c \"#93c5fd,#c4b5fd\" \"php artisan serve --host=0.0.0.0\" \"npm run dev -- --host 0.0.0.0\" --names=server,vite --kill-others"

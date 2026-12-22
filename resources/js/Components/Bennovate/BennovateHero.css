@@ -1,0 +1,149 @@
+/* ==========================================================================
+   BENNOVATE 5.0 HERO — Atmospheric, Metallic & Equatorial Layer Styles
+   ========================================================================== */
+
+.bennovate-hero {
+  --bv-crimson: #A61C31;
+  --bv-crimson-bright: #D62843;
+  --bv-navy: #0B2559;
+  --bv-cerulean: #2484D6;
+  --bv-bg: #02050B;
+  background-color: var(--bv-bg);
+}
+
+/* Pause decorative CSS/SVG animations whenever hero is off-screen */
+.bennovate-anim-paused .bennovate-metallic-sheen,
+.bennovate-anim-paused .bennovate-edge-glint,
+.bennovate-anim-paused .bennovate-edge-glint--delayed {
+  animation-play-state: paused !important;
+}
+
+/* Extremely subtle static film grain overlay (no expensive blend pass) */
+.bennovate-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+  opacity: 0.022;
+}
+
+/* Metallic brushed-steel wordmark specular sweep */
+@keyframes bennovateSheenSweep {
+  0%, 14% {
+    transform: translateX(-85%) skewX(-18deg);
+    opacity: 0;
+  }
+  24% {
+    opacity: 0.88;
+  }
+  58% {
+    opacity: 0.9;
+  }
+  68%, 100% {
+    transform: translateX(85%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.bennovate-metallic-sheen {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bennovateSheenSweep 8.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Controlled, delicate specular glints along machined letter bevel edges */
+@keyframes bennovateGlintPulse {
+  0%, 28%, 72%, 100% {
+    opacity: 0.14;
+    transform: scale(0.72);
+  }
+  48% {
+    opacity: 0.92;
+    transform: scale(1.06);
+  }
+}
+
+.bennovate-edge-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bennovateGlintPulse 6.8s ease-in-out infinite;
+}
+
+.bennovate-edge-glint--delayed {
+  animation-delay: 3.1s;
+}
+
+/* Soft radial dark fade behind foreground texts over the illuminated globe */
+.bennovate-text-fade {
+  background: radial-gradient(
+    closest-side at 50% 46%,
+    rgba(2, 5, 11, 0.74) 0%,
+    rgba(2, 5, 11, 0.48) 54%,
+    rgba(2, 5, 11, 0.14) 82%,
+    rgba(2, 5, 11, 0) 100%
+  );
+}
+
+/* Smoked obsidian equatorial band (gradient scrim without WebGL backdrop-blur readback cost) */
+.bennovate-equatorial-band {
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 5, 11, 0) 0%,
+    rgba(4, 10, 22, 0.74) 14%,
+    rgba(5, 12, 27, 0.92) 50%,
+    rgba(4, 10, 22, 0.74) 86%,
+    rgba(2, 5, 11, 0) 100%
+  );
+}
+
+.bennovate-equatorial-band::before,
+.bennovate-equatorial-band::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  height: 1px;
+  pointer-events: none;
+}
+
+.bennovate-equatorial-band::before {
+  top: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(198, 70, 92, 0.36) 24%,
+    rgba(226, 238, 252, 0.52) 50%,
+    rgba(74, 165, 240, 0.42) 76%,
+    transparent 100%
+  );
+}
+
+.bennovate-equatorial-band::after {
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(180, 56, 78, 0.34) 26%,
+    rgba(190, 218, 246, 0.38) 50%,
+    rgba(56, 148, 226, 0.36) 76%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bennovate-metallic-sheen,
+  .bennovate-edge-glint,
+  .bennovate-edge-glint--delayed {
+    animation: none !important;
+  }
+
+  .bennovate-metallic-sheen {
+    opacity: 0 !important;
+  }
+
+  .bennovate-edge-glint {
+    opacity: 0.45 !important;
+    transform: none !important;
+  }
+}

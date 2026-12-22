@@ -1,0 +1,81 @@
+/* =========================================================
+   BENNOVATE 5.0 — DELEGATE REGISTRATION SILHOUETTES
+   Intentional geometric forms per pass category
+   ========================================================= */
+
+.reg-lining-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Summit Delegate (Early Bird & Regular): Sweeping Diagonal Leaf Silhouette */
+.reg-shape-leaf {
+  border-radius: 2.25rem 0.85rem 2.25rem 0.85rem;
+}
+@media (min-width: 768px) {
+  .reg-shape-leaf {
+    border-radius: 4.25rem 1.15rem 4.25rem 1.15rem;
+  }
+}
+
+/* Responsive slant: horizontal angle when stacked on mobile, vertical diagonal slice side-by-side on lg+ */
+.reg-img-diagonal-panel {
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+}
+@media (min-width: 1024px) {
+  .reg-img-diagonal-panel {
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  }
+}
+
+/* VIP Delegates: Vaulted Crown Silhouette */
+.reg-shape-crown {
+  border-radius: 2.5rem 2.5rem 1rem 1rem;
+}
+@media (min-width: 768px) {
+  .reg-shape-crown {
+    border-radius: 4.25rem 4.25rem 1.15rem 1.15rem;
+  }
+}
+
+.reg-img-vault-arc {
+  clip-path: ellipse(95% 92% at 50% 6%);
+}
+
+/* VIP Inclusive of Taj Mahal: Asymmetric Pavilion + Pointed Mughal Arch */
+.reg-shape-pavilion {
+  border-radius: 2.75rem 1.15rem 2.75rem 1.15rem;
+}
+@media (min-width: 768px) {
+  .reg-shape-pavilion {
+    border-radius: 5rem 1.25rem 1.25rem 1.25rem;
+  }
+}
+
+.reg-img-mughal-arch {
+  clip-path: url(#bennovate-mughal-arch-clip);
+}
+
+@supports not (clip-path: url(#bennovate-mughal-arch-clip)) {
+  .reg-img-mughal-arch {
+    border-radius: 999px 999px 1rem 1rem;
+  }
+}
+
+/* Student & Startup Expo: Wide Campus Wing Capsule */
+.reg-shape-wing {
+  border-radius: 1.75rem;
+}
+@media (min-width: 1024px) {
+  .reg-shape-wing {
+    border-radius: 2.25rem 5rem 5rem 2.25rem;
+  }
+}
+
+.reg-shape-stall {
+  border-radius: 1.75rem;
+}
+@media (min-width: 1024px) {
+  .reg-shape-stall {
+    border-radius: 4.5rem 1.75rem 4.5rem 1.75rem;
+  }
+}

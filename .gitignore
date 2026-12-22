@@ -1,0 +1,59 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.env.local
+.env.*.local
+.phpactor.json
+.phpunit.result.cache
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+Desktop.ini
+/next-backup
+
+# Vercel CLI
+.vercel
+
+# Local Development / Environment Files
+php.zip
+php/
+composer.phar
+composer.bat
+setup.ps1
+/database/database.sqlite
+/database/*.sqlite
+/database/*.sqlite-journal
+/database/*.sqlite-shm
+/database/*.sqlite-wal
+
+# AI Agents & IDE Artifacts
+.agents/
+.agent/
+.cline/
+.impeccable/
+.gemini/
+
+# Scratch Design & Upload Assets
+/Banner selected images/
+/Untitled design*.png
+/image copy 6.png
+/52704746-c663-4e69-8f58-8bb855b4e1f3.png

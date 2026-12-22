@@ -1,0 +1,21 @@
+{
+  "name": "Bennett University CIE - Centre for Innovation & Entrepreneurship",
+  "short_name": "BU CIE",
+  "icons": [
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#0d3b66",
+  "background_color": "#ffffff",
+  "display": "standalone"
+}

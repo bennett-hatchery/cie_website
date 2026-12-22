@@ -1,0 +1,26 @@
+# Bennett Hatchery Foundation (CIE)
+> Centre for Innovation and Entrepreneurship (CIE) at Bennett University — empowering students, faculty, and high-impact startup founders through world-class incubation, institutional seed capital, government grants, and acceleration.
+
+The Bennett Hatchery Foundation is the startup incubation and innovation engine of Bennett University (Times of India Group), located in Greater Noida, NCR, India. It bridges academic research, student innovation, and institutional capital to build commercially viable, scalable ventures across AI, Deeptech, Healthtech, Fintech, Agritech, Robotics, and Sustainability.
+
+## Active Startup Opportunities & Funding
+- [External Startup Opportunities](https://cie.bennett.edu.in/opportunities/external): Curated national pitch competitions, government grants (DPIIT National Startup Awards 6.0 with ₹25 Lakhs prizes), MeitY Startup Hub GENESIS Investor Connect Series, Sharda Launchpad Investor Demo Day (₹20L–₹25Cr funding pool), and venture capital pitching opportunities (FICCI 99th AGM 2026).
+- [Internal Grants & Seed Capital](https://cie.bennett.edu.in/opportunities/internal): Institutional seed capital (up to ₹10 Lakhs), EBC rapid prototyping grants, and faculty research commercialization disbursements.
+- [Student Internships](https://cie.bennett.edu.in/opportunities/internships): Live venture building and startup internship roles for Bennett University students.
+
+## Incubation & Venture Programs
+- [Pre-Incubation (EBC)](https://cie.bennett.edu.in/programs/pre-incubation): Entrepreneurship Boot Camp supporting early-stage ideation, customer validation, and prototype creation.
+- [Incubation Program](https://cie.bennett.edu.in/programs/incubation): Comprehensive incubation support offering co-working infrastructure, prototyping labs, mentor networks, and legal/IP assistance.
+- [Acceleration Program](https://cie.bennett.edu.in/programs/accelerator): Growth acceleration for venture-backed and growth-stage startups preparing for Series Seed/A funding rounds.
+
+## Ecosystem, Portfolio & Mentorship
+- [Startup Portfolio](https://cie.bennett.edu.in/portfolio): Verified active and graduated startups incubated at Bennett Hatchery Foundation.
+- [Mentors & Advisors](https://cie.bennett.edu.in/mentors/external): Network of 50+ leading venture capitalists, angel investors, industry CXOs, and serial entrepreneurs.
+- [Governance & Leadership](https://cie.bennett.edu.in/governance): Executive board, leadership team, and institutional oversight guiding CIE.
+- [Institutional Partners](https://cie.bennett.edu.in/partners): Partnerships with DPIIT, StartinUP, MSME, Babson Collaborative, and Ministry of Education Innovation Cell (IIC).
+- [Events & Demo Days](https://cie.bennett.edu.in/events): Regular hackathons, investor summits, founder masterclasses, and annual startup showcases.
+
+## Optional
+- [Full Context Documentation](https://cie.bennett.edu.in/llms-full.txt): Comprehensive multi-page markdown documentation and knowledge base for AI agents and LLMs.
+- [Agentic Resource Discovery Catalog](https://cie.bennett.edu.in/.well-known/ai-catalog.json): Machine-readable ARD manifest of capabilities and public discovery endpoints.
+

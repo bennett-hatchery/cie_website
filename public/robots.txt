@@ -1,0 +1,5 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://cie.bennett.edu.in/sitemap.xml
+Agentmap: https://cie.bennett.edu.in/.well-known/ai-catalog.json

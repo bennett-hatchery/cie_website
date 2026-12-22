@@ -1,0 +1,322 @@
+/* ==========================================================================
+   BENNOVATE 5.0 — INSTITUTIONAL SUMMIT DESIGN TOKENS & TYPOGRAPHY
+   Scoped strictly to .bennovate-shell so parent CIE pages remain unchanged.
+   ========================================================================== */
+
+.bennovate-shell {
+  --bv-navy-deep: #091426;
+  --bv-navy: #142A50;
+  --bv-navy-mid: #17386E;
+  --bv-crimson: #A42135;
+  --bv-crimson-hover: #8B1528;
+  --bv-cerulean: #0B93C4;
+  --bv-white: #FFFFFF;
+  --bv-neutral: #F5F6F8;
+  --bv-ink: #101828;
+  --bv-muted: #475467;
+  --bv-rule: #E2E6EE;
+
+  font-family: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--bv-ink);
+  background-color: var(--bv-white);
+}
+
+.dark .bennovate-shell {
+  --bv-white: #070B12;
+  --bv-neutral: #0E1624;
+  --bv-ink: #F8FAFC;
+  --bv-muted: #94A3B8;
+  --bv-rule: #1E293B;
+  color: var(--bv-ink);
+  background-color: var(--bv-white);
+}
+
+/* Override global app.css sub-16px rem scaling inside Bennovate text utilities */
+.bennovate-shell .bv-display {
+  font-family: "Manrope", "Inter", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.032em;
+  line-height: 1.03;
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+}
+
+.bennovate-shell .bv-h2 {
+  font-family: "Manrope", "Inter", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+  font-size: clamp(2rem, 3.8vw, 3.6rem);
+}
+
+.bennovate-shell .bv-h3 {
+  font-family: "Manrope", "Inter", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  font-size: clamp(1.45rem, 2.2vw, 2.05rem);
+}
+
+.bennovate-shell .bv-quote {
+  font-family: "Manrope", "Inter", sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.024em;
+  line-height: 1.24;
+  font-size: clamp(1.65rem, 3.1vw, 3.15rem);
+}
+
+.bennovate-shell .bv-lead {
+  font-size: clamp(1.125rem, 1.35vw, 1.375rem);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.bennovate-shell .bv-body {
+  font-size: clamp(1rem, 1.05vw, 1.125rem);
+  line-height: 1.65;
+}
+
+.bennovate-shell .bv-meta {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: clamp(12.5px, 0.85vw, 14px);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hanging opening quotation mark for Leadership address */
+.bennovate-hanging-quote {
+  position: relative;
+}
+@media (min-width: 768px) {
+  .bennovate-hanging-quote::before {
+    content: "\201C";
+    position: absolute;
+    left: -0.58em;
+    top: -0.04em;
+    color: var(--bv-crimson);
+    font-weight: 800;
+    line-height: 1;
+  }
+}
+
+/* Clean editorial underline hover link */
+.bennovate-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+.bennovate-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(1);
+  transform-origin: left center;
+  opacity: 0.42;
+  transition: opacity 220ms ease, height 220ms ease;
+}
+.bennovate-link:hover::after,
+.bennovate-link:focus-visible::after {
+  opacity: 1;
+}
+
+/* Swiss image hover zoom (gentle, GPU-composited) */
+.bv-photo-frame img {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bv-photo-frame:hover img {
+  transform: scale(1.03);
+}
+
+/* Accessibility focus styles across the Bennovate microsite */
+.bennovate-shell :is(a, button, input, select, summary):focus-visible {
+  outline: 2px solid #A42135;
+  outline-offset: 3px;
+}
+.dark .bennovate-shell :is(a, button, input, select, summary):focus-visible {
+  outline-color: #6FC4E3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bv-photo-frame img,
+  .bennovate-link::after,
+  .bv-panel-enter,
+  .bv-collapse,
+  .bv-dropdown-menu,
+  .bv-mobile-drawer,
+  .bv-summit-map svg path {
+    transition: none !important;
+    animation: none !important;
+  }
+  .bv-photo-frame:hover img {
+    transform: none !important;
+  }
+}
+
+/* Smooth grid-row accordion / dropdown expansion (zero snap) */
+.bv-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 240ms ease,
+              visibility 0ms linear 360ms;
+}
+.bv-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: grid-template-rows 400ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 300ms ease,
+              visibility 0ms linear 0ms;
+}
+.bv-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Desktop floating navbar dropdown smooth open & close */
+.bv-dropdown-menu {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: top left;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0ms linear 260ms;
+}
+.bv-dropdown-menu[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0ms linear 0ms;
+}
+
+/* Full-screen mobile drawer smooth reveal */
+.bv-mobile-drawer {
+  opacity: 0;
+  transform: translateY(-12px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0ms linear 300ms;
+}
+.bv-mobile-drawer[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0ms linear 0ms;
+}
+
+/* Final invitation World Map crisp un-glowing fill matching invitation text */
+.bv-summit-map svg path {
+  fill: #F8FAFC;
+  filter: none;
+}
+
+/* Tighter vertical framing for convex carousel stage without wasted void */
+.bv-convex-carousel .flex-carousel__caption {
+  top: calc(50% + var(--flex-carousel-half) + 12px);
+  gap: 2px;
+}
+.bv-convex-carousel .flex-carousel__count {
+  display: none;
+}
+
+@keyframes bvAudienceProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bv-audience-progress {
+  transform-origin: left center;
+  animation: bvAudienceProgress 5500ms linear both;
+}
+
+@keyframes bvAudienceBarFill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.bv-audience-row-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(164, 33, 53, 0.16) 0%,
+    rgba(164, 33, 53, 0.1) 100%
+  );
+  transform-origin: left center;
+  animation: bvAudienceProgress 5500ms linear both;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .bv-audience-row-fill {
+  background: linear-gradient(
+    90deg,
+    rgba(164, 33, 53, 0.34) 0%,
+    rgba(164, 33, 53, 0.22) 100%
+  );
+}
+
+.bv-audience-row-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background-color: #A42135;
+  transform-origin: top center;
+  animation: bvAudienceBarFill 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bv-audience-progress,
+  .bv-audience-row-fill,
+  .bv-audience-row-bar {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Tactile panel cross-fade + micro rise for tabs and audience explorer */
+@keyframes bvPanelIn {
+  from {
+    opacity: 0.45;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bv-panel-enter {
+  animation: bvPanelIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

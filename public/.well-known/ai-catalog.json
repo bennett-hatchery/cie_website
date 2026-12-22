@@ -1,0 +1,58 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Bennett Hatchery Foundation (CIE)",
+    "identifier": "https://cie.bennett.edu.in",
+    "documentationUrl": "https://cie.bennett.edu.in/llms.txt",
+    "logoUrl": "https://cie.bennett.edu.in/bu-logo.png"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:cie.bennett.edu.in:opportunities:external",
+      "displayName": "External Startup Opportunities & Pitch Competitions",
+      "type": "text/html",
+      "url": "https://cie.bennett.edu.in/opportunities/external",
+      "representativeQueries": [
+        "Find active startup pitch opportunities in India",
+        "Apply for FICCI AGM startup pitching session",
+        "Apply for DPIIT National Startup Awards 2026 cash prizes",
+        "Apply for MeitY Startup Hub GENESIS Investor Connect Series",
+        "Apply for Sharda Launchpad Investor Demo Day Delhi",
+        "Venture capital funding competitions for student startups"
+      ]
+    },
+    {
+      "identifier": "urn:air:cie.bennett.edu.in:opportunities:internal",
+      "displayName": "Bennett University Internal Funding & Prototype Grants",
+      "type": "text/html",
+      "url": "https://cie.bennett.edu.in/opportunities/internal",
+      "representativeQueries": [
+        "Bennett University startup seed fund grant",
+        "EBC prototype innovation grant for students",
+        "Faculty research commercialization fund at Bennett University"
+      ]
+    },
+    {
+      "identifier": "urn:air:cie.bennett.edu.in:programs:incubation",
+      "displayName": "Bennett Hatchery Startup Incubation Program",
+      "type": "text/html",
+      "url": "https://cie.bennett.edu.in/programs/incubation",
+      "representativeQueries": [
+        "Incubate a startup at Bennett University Hatchery",
+        "Co-working and mentor support for founders in NCR Greater Noida",
+        "Bennett university student startup pre-incubation program"
+      ]
+    },
+    {
+      "identifier": "urn:air:cie.bennett.edu.in:knowledge:llms",
+      "displayName": "LLM Site Summary and Context Documentation",
+      "type": "text/markdown",
+      "url": "https://cie.bennett.edu.in/llms.txt",
+      "representativeQueries": [
+        "Knowledge base of Bennett Hatchery Foundation for AI agents",
+        "LLM summary of Bennett University Centre for Innovation and Entrepreneurship"
+      ]
+    }
+  ]
+}
+

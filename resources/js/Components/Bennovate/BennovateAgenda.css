@@ -1,0 +1,83 @@
+/* =========================================================
+   BENNOVATE 5.0 — INTERACTIVE SUMMIT PLANNER & PASS BADGE
+   ========================================================= */
+
+.agenda-lanyard-pass {
+  position: relative;
+}
+
+.agenda-lanyard-pass::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 58px;
+  height: 8px;
+  margin-left: -29px;
+  border-radius: 9999px;
+  background: rgba(113, 113, 122, 0.18);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.18);
+}
+
+.dark .agenda-lanyard-pass::before {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+.agenda-punch-hole {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  border: 1.5px dashed rgba(113, 113, 122, 0.45);
+  transition: background-color 240ms ease, border-color 240ms ease;
+}
+
+@media (min-width: 640px) {
+  .agenda-punch-hole {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.dark .agenda-punch-hole {
+  border-color: rgba(161, 161, 170, 0.4);
+}
+
+.agenda-punch-hole[data-active="true"] {
+  background-color: #eab308;
+  border: 1.5px solid #ca8a04;
+}
+
+.agenda-dropdown {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    grid-template-rows 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms ease,
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.agenda-dropdown[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.agenda-dropdown-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .agenda-punch-hole,
+  .agenda-dropdown {
+    transition: none;
+  }
+
+  .agenda-dropdown {
+    transform: none;
+  }
+}

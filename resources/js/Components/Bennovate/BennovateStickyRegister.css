@@ -1,0 +1,102 @@
+/* ==========================================================================
+   BENNOVATE 5.0 — STICKY FLOATING REGISTER PILL
+   Rising organic yellow blob hover morph with elastic spring swell
+   ========================================================================== */
+
+.bennovate-sticky-pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: #a61c31;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 12px 28px -6px rgba(130, 18, 36, 0.42),
+    0 4px 12px rgba(2, 5, 11, 0.24);
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 0.54s cubic-bezier(0.34, 1.68, 0.64, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    color 0.28s ease;
+  will-change: transform;
+}
+
+.bennovate-sticky-pill:hover,
+.bennovate-sticky-pill:focus-visible {
+  color: #1f1400;
+  border-color: rgba(254, 240, 138, 0.95);
+  transform: translate3d(0, -4px, 0) scale(1.08);
+  box-shadow:
+    0 18px 40px -6px rgba(250, 204, 21, 0.58),
+    0 8px 20px -4px rgba(245, 158, 11, 0.34);
+}
+
+.bennovate-sticky-pill:active {
+  transform: translate3d(0, -1px, 0) scale(1.02);
+  transition-duration: 0.14s;
+}
+
+/* Primary yellow liquid blob rising organically from underneath */
+.bennovate-pill-blob {
+  position: absolute;
+  left: -35%;
+  top: 102%;
+  width: 170%;
+  aspect-ratio: 1 / 1;
+  border-radius: 44% 56% 52% 48% / 36% 42% 58% 64%;
+  background: radial-gradient(
+    circle at 50% 30%,
+    #fef08a 0%,
+    #facc15 52%,
+    #f59e0b 100%
+  );
+  transform: translate3d(0, 0, 0) scale(0.55) rotate(-10deg);
+  transition:
+    transform 0.62s cubic-bezier(0.22, 1.32, 0.36, 1),
+    border-radius 0.62s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Secondary amber-gold trailing wave for fluid depth as it swells */
+.bennovate-pill-blob--trail {
+  left: -38%;
+  top: 106%;
+  width: 176%;
+  border-radius: 54% 46% 48% 52% / 44% 34% 66% 56%;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  transform: translate3d(0, 0, 0) scale(0.5) rotate(10deg);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1.28, 0.36, 1),
+    border-radius 0.5s ease;
+  z-index: 0;
+}
+
+.bennovate-sticky-pill:hover .bennovate-pill-blob,
+.bennovate-sticky-pill:focus-visible .bennovate-pill-blob {
+  border-radius: 52% 48% 45% 55% / 42% 38% 62% 58%;
+  transform: translate3d(0, -64%, 0) scale(1.12) rotate(10deg);
+}
+
+.bennovate-sticky-pill:hover .bennovate-pill-blob--trail,
+.bennovate-sticky-pill:focus-visible .bennovate-pill-blob--trail {
+  border-radius: 46% 54% 52% 48% / 38% 46% 54% 62%;
+  transform: translate3d(0, -68%, 0) scale(1.16) rotate(-8deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bennovate-sticky-pill,
+  .bennovate-pill-blob,
+  .bennovate-pill-blob--trail {
+    transition-duration: 0.18s;
+    transition-timing-function: ease-out;
+  }
+
+  .bennovate-sticky-pill:hover,
+  .bennovate-sticky-pill:focus-visible {
+    transform: translate3d(0, 0, 0) scale(1);
+    background-color: #facc15;
+  }
+}

@@ -1,0 +1,74 @@
+# Bennett Hatchery Foundation (CIE) - Comprehensive Knowledge Base
+
+> The Centre for Innovation and Entrepreneurship (CIE) at Bennett University (Times of India Group) is a premier startup incubator established under Section 8 of the Companies Act. Located in Greater Noida, NCR, India, CIE drives student entrepreneurship, faculty deeptech commercialization, and startup acceleration.
+
+## Organization Overview
+- **Legal Entity**: Bennett Hatchery Foundation (Section 8 Non-Profit Company)
+- **Institution**: Bennett University (Times of India Group)
+- **Location**: Greater Noida, Uttar Pradesh, NCR, India
+- **Website**: https://cie.bennett.edu.in
+- **Contact Email**: sidharth.tripathy@bennett.edu.in
+
+## Active Startup Opportunities (External)
+### 1. FICCI’s 99th AGM 2026 - Pitch Your Idea
+- **Organizer**: Federation of Indian Chambers of Commerce & Industry (FICCI)
+- **Deadline**: 31 October 2026
+- **Format**: In-person venture pitching at the 99th Annual General Meeting (AGM) in New Delhi (November 2026).
+- **Target Audience**: Startups seeking equity investment and strategic partnerships from top Indian VC funds, angel networks, and family offices.
+- **Priority Sectors**: Healthtech, Deeptech, Artificial Intelligence (AI), Defence, Drones & Robotics, Agritech, Multisector Innovations.
+- **Eligibility**: DPIIT-recognised startups with innovative product/tech, working prototype, or market traction across priority sectors.
+- **Official Application**: https://meet.ficci.in/pitch-app/
+- **Contacts**: Harsh Khanduja (harsh.khanduja@ficci.com), Aman Anand (aman.anand@ficci.com)
+
+### 2. National Startup Awards (NSA 6.0) - DPIIT, Government of India
+- **Organizer**: Department for Promotion of Industry and Internal Trade (DPIIT), Ministry of Commerce and Industry.
+- **Deadline**: 20 November 2026
+- **Cash Prize**: ₹25 Lakhs per winning startup across 20 sectoral categories and 2 special categories.
+- **Special Categories**: Women-Led Startups, Student Innovators/Aspiring Entrepreneurs.
+- **Eligibility**: Indian DPIIT-registered startups demonstrating excellence in innovation, scalability, sustainability, and socio-economic impact.
+- **Official Application**: https://www.startupindia.gov.in/content/sih/en/nsa2026.html
+
+### 3. GENESIS Investor Connect Series - MeitY Startup Hub (MSH) & ASSOCHAM
+- **Organizer**: MeitY Startup Hub (Ministry of Electronics and Information Technology) in collaboration with ASSOCHAM.
+- **Deadlines**: City-wise Cohorts (Lucknow: Nov 2026, Nagpur: Dec 2026, Indore: Jan 2027, Patna: Jan 2027, Vizag: Feb 2027).
+- **Target Audience**: MSH-supported and eligible DeepTech and innovation-driven startups across India seeking VC/angel investment and strategic partnerships.
+- **Priority Sectors**: DeepTech & Emerging Tech (Electronics, QuantumTech, DefenceTech, CyberTech, Robotics, EVs, CleanTech, SpaceTech, HealthTech, Advanced Manufacturing) & High-Growth Sectors (FinTech, AgriTech, Mobility, IT/ITeS).
+- **Official Application**: https://mshportal.meity.gov.in/ext/survey/18218/apply
+
+### 4. Investor Demo Day 2026 - Sharda Launchpad & MeitY GENESIS
+- **Organizer**: Sharda Launchpad Federation in collaboration with MeitY GENESIS Matching Investment Scheme.
+- **Application Deadline**: 17 November 2026
+- **Pitch Dates**: 10–11 December 2026 (In-person in Delhi).
+- **Target Audience**: Pre-seed to Pre-Series A startups raising INR 20 Lakhs to INR 25 Crores (including startups seeking matching investment under MeitY GENESIS).
+- **Investor Pool**: FAAD Capital, Indian Angel Network (IAN), Transition VC, O2 Angels, Tetris Ventures, Seafund, GVFL, Alpha Value, and Family Offices.
+- **Priority Sectors**: Drones & UAV, HealthTech & Biotechnology, ClimateTech & Green Energy, DeepTech & AI, FMCG & D2C.
+- **Eligibility**: DeepTech startups must be TRL 6+ with patented or patent-filed technology; all other sectors require early traction or at least 6 months of revenue.
+- **Key Perks**: Pitch slot of at least 25 minutes (including investor Q&A), pitch-readiness mentoring, zero upfront fee or equity (success fee applies only upon successful raise).
+- **Official Application**: https://slp.accubate.app/SlpPitchDayNov2026
+- **Contact**: Akshat Gupta, Incubation Manager (+91 83819 88222, akshat.gupta1@sharda.ac.in)
+
+## Internal Funding & Institutional Grants
+- **Bennett Hatchery Seed Capital Fund**: Up to ₹10,00,000 for Bennett student and faculty ventures with validated MVP and preliminary market traction.
+- **EBC Rapid Prototyping Innovation Grant**: ₹50,000 per team for active participants in the Entrepreneurship Boot Camp developing physical or software prototypes.
+- **CIE Faculty Research Commercialization Fund**: Up to ₹5,00,000 for faculty members with patentable deeptech, AI, or engineering IP.
+- **Women Founder Catalyst Award**: ₹2,00,000 equity-free grant for startups with at least 50% female co-founders.
+- **Micro-Grant Fund**: ₹2 Lakhs to ₹5 Lakhs for incubated startups achieving validated milestones.
+
+## Incubation Pathways
+1. **Pre-Incubation (EBC)**: Ideation stage, problem-solution fit, initial wireframing/prototyping, and lean canvas validation.
+2. **Incubation**: Legal incorporation, IP protection, co-working space, high-performance computing labs, and seed grant access.
+3. **Acceleration**: Product-market fit scaling, go-to-market execution, institutional investor networking, and Series Seed/A preparation.
+
+## Key Links & Resources
+- Homepage: https://cie.bennett.edu.in
+- External Opportunities: https://cie.bennett.edu.in/opportunities/external
+- Internal Grants: https://cie.bennett.edu.in/opportunities/internal
+- Student Internships: https://cie.bennett.edu.in/opportunities/internships
+- Incubation: https://cie.bennett.edu.in/programs/incubation
+- Accelerator: https://cie.bennett.edu.in/programs/accelerator
+- Portfolio: https://cie.bennett.edu.in/portfolio
+- Governance: https://cie.bennett.edu.in/governance
+- External Mentors: https://cie.bennett.edu.in/mentors/external
+- Partners: https://cie.bennett.edu.in/partners
+- Events: https://cie.bennett.edu.in/events
+
