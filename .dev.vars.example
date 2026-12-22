@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local `npm run cf:dev` testing (never commit .dev.vars)
+# In production, set these in Cloudflare Pages -> Settings -> Environment variables
+
+SESSION_SECRET=replace-with-a-random-32-plus-char-secret
+ADMIN_EMAIL=admin@bennett.edu.in
+ADMIN_PASSWORD=replace-with-strong-admin-password
+ADMIN_NAME=Bennett CIE Administrator
+BHIMS_BASE_URLS=https://bhims.bennett.edu.in,https://bennett-hatchery-crm.vercel.app

@@ -52,6 +52,11 @@ setup.ps1
 .impeccable/
 .gemini/
 
+# Cloudflare Pages & Wrangler
+/dist
+.wrangler/
+.dev.vars
+
 # Scratch Design & Upload Assets
 /Banner selected images/
 /Untitled design*.png

@@ -1,0 +1,8 @@
+/events/Bennovate/domains /events/Bennovate#tracks 302
+/events/Bennovate/participate /events/Bennovate/attend 302
+/events/bennovate /events/Bennovate 302
+/events/Benovate /events/Bennovate 302
+/events/benovate /events/Bennovate 302
+/bhf/ecell /bhf/hum-club 302
+/external-mentors /bhf/external-mentors 302
+/video-stream/* /:splat 302

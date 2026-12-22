@@ -13,6 +13,7 @@ import InputError from '@/Components/InputError';
 import PrimaryButton from '@/Components/PrimaryButton';
 import SecondaryButton from '@/Components/SecondaryButton';
 import DangerButton from '@/Components/DangerButton';
+import { prepareImageForD1Upload } from '@/lib/imageCompression';
 
 interface Startup {
     id: number;
@@ -272,21 +273,20 @@ export default function Dashboard({
         description: '',
     });
 
-    // Handle File Upload from admin
+    // Handle File Upload from admin (auto-compresses raster images under 1.5 MB for Cloudflare D1)
     const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, targetField?: (url: string) => void) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
+        const rawFile = e.target.files?.[0];
+        if (!rawFile) return;
 
         setUploading(true);
-        const formData = new FormData();
-        formData.append('file', file);
-
         try {
+            const file = await prepareImageForD1Upload(rawFile);
+            const formData = new FormData();
+            formData.append('file', file);
+
             const response = await fetch('/media/upload', {
                 method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': (document.querySelector('meta[name="csrf-token"]') as HTMLMetaElement)?.content || '',
-                },
+                credentials: 'same-origin',
                 body: formData,
             });
 
@@ -301,9 +301,9 @@ export default function Dashboard({
             } else {
                 alert(data.error || 'Failed to upload image.');
             }
-        } catch (error) {
+        } catch (error: any) {
             console.error('Image upload failed', error);
-            alert('Upload error. Please try again.');
+            alert(error?.message || 'Upload error. Please try again.');
         } finally {
             setUploading(false);
         }
