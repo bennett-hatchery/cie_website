@@ -1,13 +1,13 @@
-import { AuthUser, Env, PagesContextData } from './types';
+import { AuthUser } from './types';
 
-export function requireAdmin(data: PagesContextData): AuthUser | Response {
-    if (!data.user) {
+export function requireAdmin(user: AuthUser | null): AuthUser | Response {
+    if (!user) {
         return Response.json({ message: 'Unauthenticated.' }, { status: 401 });
     }
-    if (!data.user.is_admin) {
+    if (!user.is_admin) {
         return Response.json({ message: 'Forbidden. Admin access required.' }, { status: 403 });
     }
-    return data.user;
+    return user;
 }
 
 export async function readBody(request: Request): Promise<Record<string, any>> {
@@ -29,13 +29,6 @@ export async function readBody(request: Request): Promise<Record<string, any>> {
         return obj;
     }
     return {};
-}
-
-export function parseIdParam(param: string | string[] | undefined): number | null {
-    const raw = Array.isArray(param) ? param[0] : param;
-    if (!raw) return null;
-    const id = Number(raw);
-    return Number.isInteger(id) && id > 0 ? id : null;
 }
 
 export function okSuccess(message: string, extra: Record<string, unknown> = {}) {

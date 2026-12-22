@@ -1,5 +1,5 @@
-import { okSuccess, parseIdParam, readBody, requireAdmin } from './crudHelpers';
-import { Env, PagesContextData } from './types';
+import { okSuccess, readBody, requireAdmin } from './crudHelpers';
+import { HandlerContext } from './types';
 import {
     ALLOWED_SITE_CONTENT_KEYS,
     isValidEmail,
@@ -58,13 +58,13 @@ function parseStartupPayload(body: Record<string, any>, existingLogo?: string | 
     };
 }
 
-export async function handleCreateStartup(context: EventContext<Env, any, PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleCreateStartup({ request, env, user }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const parsed = parseStartupPayload(await readBody(context.request));
+    const parsed = parseStartupPayload(await readBody(request));
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `INSERT INTO startups (name, logo, founders, description, sector, stage, funding_stage, website, linkedin, twitter, email)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
@@ -73,18 +73,17 @@ export async function handleCreateStartup(context: EventContext<Env, any, PagesC
     return okSuccess('Startup created successfully.');
 }
 
-export async function handleUpdateStartup(context: EventContext<Env, 'id', PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleUpdateStartup({ request, env, user, id }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const id = parseIdParam(context.params.id);
     if (!id) return Response.json({ message: 'Invalid ID.' }, { status: 404 });
-    const existing = await context.env.DB.prepare('SELECT logo FROM startups WHERE id = ?').bind(id).first<{ logo: string }>();
+    const existing = await env.DB.prepare('SELECT logo FROM startups WHERE id = ?').bind(id).first<{ logo: string }>();
     if (!existing) return Response.json({ message: 'Startup not found.' }, { status: 404 });
 
-    const parsed = parseStartupPayload(await readBody(context.request), existing.logo);
+    const parsed = parseStartupPayload(await readBody(request), existing.logo);
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `UPDATE startups SET name=?, logo=?, founders=?, description=?, sector=?, stage=?, funding_stage=?, website=?, linkedin=?, twitter=?, email=?, updated_at=datetime('now') WHERE id=?`
     )
         .bind(d.name, d.logo, d.founders, d.description, d.sector, d.stage, d.funding_stage, d.website, d.linkedin, d.twitter, d.email, id)
@@ -92,16 +91,11 @@ export async function handleUpdateStartup(context: EventContext<Env, 'id', Pages
     return okSuccess('Startup updated successfully.');
 }
 
-export async function handleDeleteByTable(
-    context: EventContext<Env, 'id', PagesContextData>,
-    table: string,
-    label: string
-) {
-    const admin = requireAdmin(context.data);
+export async function handleDeleteByTable({ env, user, id }: HandlerContext, table: string, label: string) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const id = parseIdParam(context.params.id);
     if (!id) return Response.json({ message: 'Invalid ID.' }, { status: 404 });
-    await context.env.DB.prepare(`DELETE FROM ${table} WHERE id = ?`).bind(id).run();
+    await env.DB.prepare(`DELETE FROM ${table} WHERE id = ?`).bind(id).run();
     return okSuccess(`${label} deleted successfully.`);
 }
 
@@ -137,13 +131,13 @@ function parseEventPayload(body: Record<string, any>, existingBanner?: string | 
     };
 }
 
-export async function handleCreateEvent(context: EventContext<Env, any, PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleCreateEvent({ request, env, user }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const parsed = parseEventPayload(await readBody(context.request));
+    const parsed = parseEventPayload(await readBody(request));
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `INSERT INTO events (title, description, date, time, location, banner, reg_link, is_completed) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
     )
         .bind(d.title, d.description, d.date, d.time, d.location, d.banner, d.reg_link, d.is_completed)
@@ -151,18 +145,17 @@ export async function handleCreateEvent(context: EventContext<Env, any, PagesCon
     return okSuccess('Event created successfully.');
 }
 
-export async function handleUpdateEvent(context: EventContext<Env, 'id', PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleUpdateEvent({ request, env, user, id }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const id = parseIdParam(context.params.id);
     if (!id) return Response.json({ message: 'Invalid ID.' }, { status: 404 });
-    const existing = await context.env.DB.prepare('SELECT banner FROM events WHERE id = ?').bind(id).first<{ banner: string }>();
+    const existing = await env.DB.prepare('SELECT banner FROM events WHERE id = ?').bind(id).first<{ banner: string }>();
     if (!existing) return Response.json({ message: 'Event not found.' }, { status: 404 });
 
-    const parsed = parseEventPayload(await readBody(context.request), existing.banner);
+    const parsed = parseEventPayload(await readBody(request), existing.banner);
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `UPDATE events SET title=?, description=?, date=?, time=?, location=?, banner=?, reg_link=?, is_completed=?, updated_at=datetime('now') WHERE id=?`
     )
         .bind(d.title, d.description, d.date, d.time, d.location, d.banner, d.reg_link, d.is_completed, id)
@@ -199,13 +192,13 @@ function parseNewsPayload(body: Record<string, any>, existingImage?: string | nu
     };
 }
 
-export async function handleCreateNews(context: EventContext<Env, any, PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleCreateNews({ request, env, user }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const parsed = parseNewsPayload(await readBody(context.request));
+    const parsed = parseNewsPayload(await readBody(request));
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `INSERT INTO news (title, content, image, category, date, author) VALUES (?, ?, ?, ?, ?, ?)`
     )
         .bind(d.title, d.content, d.image, d.category, d.date, d.author)
@@ -213,18 +206,17 @@ export async function handleCreateNews(context: EventContext<Env, any, PagesCont
     return okSuccess('News article created successfully.');
 }
 
-export async function handleUpdateNews(context: EventContext<Env, 'id', PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleUpdateNews({ request, env, user, id }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const id = parseIdParam(context.params.id);
     if (!id) return Response.json({ message: 'Invalid ID.' }, { status: 404 });
-    const existing = await context.env.DB.prepare('SELECT image FROM news WHERE id = ?').bind(id).first<{ image: string }>();
+    const existing = await env.DB.prepare('SELECT image FROM news WHERE id = ?').bind(id).first<{ image: string }>();
     if (!existing) return Response.json({ message: 'News article not found.' }, { status: 404 });
 
-    const parsed = parseNewsPayload(await readBody(context.request), existing.image);
+    const parsed = parseNewsPayload(await readBody(request), existing.image);
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `UPDATE news SET title=?, content=?, image=?, category=?, date=?, author=?, updated_at=datetime('now') WHERE id=?`
     )
         .bind(d.title, d.content, d.image, d.category, d.date, d.author, id)
@@ -277,13 +269,13 @@ function parseMentorPayload(body: Record<string, any>, existingImage?: string | 
     };
 }
 
-export async function handleCreateMentor(context: EventContext<Env, any, PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleCreateMentor({ request, env, user }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const parsed = parseMentorPayload(await readBody(context.request));
+    const parsed = parseMentorPayload(await readBody(request));
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `INSERT INTO mentors (name, role, organization, category, bio, expertise, image, email, linkedin, "order")
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
@@ -292,18 +284,17 @@ export async function handleCreateMentor(context: EventContext<Env, any, PagesCo
     return okSuccess('Mentor added successfully.');
 }
 
-export async function handleUpdateMentor(context: EventContext<Env, 'id', PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleUpdateMentor({ request, env, user, id }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const id = parseIdParam(context.params.id);
     if (!id) return Response.json({ message: 'Invalid ID.' }, { status: 404 });
-    const existing = await context.env.DB.prepare('SELECT image FROM mentors WHERE id = ?').bind(id).first<{ image: string }>();
+    const existing = await env.DB.prepare('SELECT image FROM mentors WHERE id = ?').bind(id).first<{ image: string }>();
     if (!existing) return Response.json({ message: 'Mentor not found.' }, { status: 404 });
 
-    const parsed = parseMentorPayload(await readBody(context.request), existing.image);
+    const parsed = parseMentorPayload(await readBody(request), existing.image);
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `UPDATE mentors SET name=?, role=?, organization=?, category=?, bio=?, expertise=?, image=?, email=?, linkedin=?, "order"=?, updated_at=datetime('now') WHERE id=?`
     )
         .bind(d.name, d.role, d.organization, d.category, d.bio, d.expertise, d.image, d.email, d.linkedin, d.order, id)
@@ -340,13 +331,13 @@ function parsePartnerPayload(body: Record<string, any>, existingLogo?: string | 
     };
 }
 
-export async function handleCreatePartner(context: EventContext<Env, any, PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleCreatePartner({ request, env, user }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const parsed = parsePartnerPayload(await readBody(context.request));
+    const parsed = parsePartnerPayload(await readBody(request));
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `INSERT INTO partners (name, category, description, logo, badge, website, "order") VALUES (?, ?, ?, ?, ?, ?, ?)`
     )
         .bind(d.name, d.category, d.description, d.logo, d.badge, d.website, d.order)
@@ -354,18 +345,17 @@ export async function handleCreatePartner(context: EventContext<Env, any, PagesC
     return okSuccess('Partner added successfully.');
 }
 
-export async function handleUpdatePartner(context: EventContext<Env, 'id', PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleUpdatePartner({ request, env, user, id }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const id = parseIdParam(context.params.id);
     if (!id) return Response.json({ message: 'Invalid ID.' }, { status: 404 });
-    const existing = await context.env.DB.prepare('SELECT logo FROM partners WHERE id = ?').bind(id).first<{ logo: string }>();
+    const existing = await env.DB.prepare('SELECT logo FROM partners WHERE id = ?').bind(id).first<{ logo: string }>();
     if (!existing) return Response.json({ message: 'Partner not found.' }, { status: 404 });
 
-    const parsed = parsePartnerPayload(await readBody(context.request), existing.logo);
+    const parsed = parsePartnerPayload(await readBody(request), existing.logo);
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `UPDATE partners SET name=?, category=?, description=?, logo=?, badge=?, website=?, "order"=?, updated_at=datetime('now') WHERE id=?`
     )
         .bind(d.name, d.category, d.description, d.logo, d.badge, d.website, d.order, id)
@@ -400,13 +390,13 @@ function parseFundingPayload(body: Record<string, any>) {
     };
 }
 
-export async function handleCreateFunding(context: EventContext<Env, any, PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleCreateFunding({ request, env, user }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const parsed = parseFundingPayload(await readBody(context.request));
+    const parsed = parseFundingPayload(await readBody(request));
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `INSERT INTO funding_opportunities (name, eligibility, deadline, amount, link, category) VALUES (?, ?, ?, ?, ?, ?)`
     )
         .bind(d.name, d.eligibility, d.deadline, d.amount, d.link, d.category)
@@ -414,15 +404,14 @@ export async function handleCreateFunding(context: EventContext<Env, any, PagesC
     return okSuccess('Funding opportunity created successfully.');
 }
 
-export async function handleUpdateFunding(context: EventContext<Env, 'id', PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleUpdateFunding({ request, env, user, id }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const id = parseIdParam(context.params.id);
     if (!id) return Response.json({ message: 'Invalid ID.' }, { status: 404 });
-    const parsed = parseFundingPayload(await readBody(context.request));
+    const parsed = parseFundingPayload(await readBody(request));
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `UPDATE funding_opportunities SET name=?, eligibility=?, deadline=?, amount=?, link=?, category=?, updated_at=datetime('now') WHERE id=?`
     )
         .bind(d.name, d.eligibility, d.deadline, d.amount, d.link, d.category, id)
@@ -460,13 +449,13 @@ function parseExternalPayload(body: Record<string, any>) {
     };
 }
 
-export async function handleCreateExternal(context: EventContext<Env, any, PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleCreateExternal({ request, env, user }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const parsed = parseExternalPayload(await readBody(context.request));
+    const parsed = parseExternalPayload(await readBody(request));
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `INSERT INTO external_opportunities (name, eligibility, deadline, description, amount, link, category) VALUES (?, ?, ?, ?, ?, ?, ?)`
     )
         .bind(d.name, d.eligibility, d.deadline, d.description, d.amount, d.link, d.category)
@@ -474,15 +463,14 @@ export async function handleCreateExternal(context: EventContext<Env, any, Pages
     return okSuccess('External opportunity created successfully.');
 }
 
-export async function handleUpdateExternal(context: EventContext<Env, 'id', PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleUpdateExternal({ request, env, user, id }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const id = parseIdParam(context.params.id);
     if (!id) return Response.json({ message: 'Invalid ID.' }, { status: 404 });
-    const parsed = parseExternalPayload(await readBody(context.request));
+    const parsed = parseExternalPayload(await readBody(request));
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `UPDATE external_opportunities SET name=?, eligibility=?, deadline=?, description=?, amount=?, link=?, category=?, updated_at=datetime('now') WHERE id=?`
     )
         .bind(d.name, d.eligibility, d.deadline, d.description, d.amount, d.link, d.category, id)
@@ -513,13 +501,13 @@ function parseJobPayload(body: Record<string, any>) {
     };
 }
 
-export async function handleCreateJob(context: EventContext<Env, any, PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleCreateJob({ request, env, user }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const parsed = parseJobPayload(await readBody(context.request));
+    const parsed = parseJobPayload(await readBody(request));
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `INSERT INTO job_openings (title, type, company, logo, location, duration, stipend, deadline, apply_link, description)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
@@ -528,15 +516,14 @@ export async function handleCreateJob(context: EventContext<Env, any, PagesConte
     return okSuccess('Job opening created successfully.');
 }
 
-export async function handleUpdateJob(context: EventContext<Env, 'id', PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleUpdateJob({ request, env, user, id }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const id = parseIdParam(context.params.id);
     if (!id) return Response.json({ message: 'Invalid ID.' }, { status: 404 });
-    const parsed = parseJobPayload(await readBody(context.request));
+    const parsed = parseJobPayload(await readBody(request));
     if (parsed.errors || !parsed.data) return validationError(parsed.errors!);
     const d = parsed.data;
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         `UPDATE job_openings SET title=?, type=?, company=?, logo=?, location=?, duration=?, stipend=?, deadline=?, apply_link=?, description=?, updated_at=datetime('now') WHERE id=?`
     )
         .bind(d.title, d.type, d.company, d.logo, d.location, d.duration, d.stipend, d.deadline, d.apply_link, d.description, id)
@@ -544,10 +531,10 @@ export async function handleUpdateJob(context: EventContext<Env, 'id', PagesCont
     return okSuccess('Job opening updated successfully.');
 }
 
-export async function handleUpdateSiteContents(context: EventContext<Env, any, PagesContextData>) {
-    const admin = requireAdmin(context.data);
+export async function handleUpdateSiteContents({ request, env, user }: HandlerContext) {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
-    const body = await readBody(context.request);
+    const body = await readBody(request);
     let items: Record<string, any>[] = Array.isArray(body.contents) ? body.contents : [];
     if (items.length === 0 && typeof body.key === 'string') {
         items = [body];
@@ -573,7 +560,7 @@ export async function handleUpdateSiteContents(context: EventContext<Env, any, P
 
     for (const item of items) {
         if (!item || typeof item.key !== 'string') continue;
-        await context.env.DB.prepare(
+        await env.DB.prepare(
             `INSERT INTO site_contents (key, value, label, page, section, type, "group")
              VALUES (?, ?, ?, ?, ?, ?, ?)
              ON CONFLICT(key) DO UPDATE SET

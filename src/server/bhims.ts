@@ -111,7 +111,7 @@ export async function fetchBhimsPayload(env: Env): Promise<CachedBhimsPayload> {
                 return (await hit.json()) as CachedBhimsPayload;
             }
         } catch {
-            // ignore cache read failures
+            // ignore
         }
     }
 

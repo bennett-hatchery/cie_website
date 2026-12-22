@@ -1,6 +1,6 @@
-import { requireAdmin } from '../lib/crudHelpers';
-import { Env, PagesContextData } from '../lib/types';
-import { sanitizeSvgContent } from '../lib/validation';
+import { readBody, requireAdmin } from './crudHelpers';
+import { Env, HandlerContext } from './types';
+import { sanitizeSvgContent } from './validation';
 
 const MAX_UPLOAD_BYTES = 1_572_864; // 1.5 MiB cap for Cloudflare D1 storage
 const ALLOWED_MIME_TYPES = new Map<string, string>([
@@ -14,13 +14,13 @@ const ALLOWED_MIME_TYPES = new Map<string, string>([
 ]);
 const ALLOWED_EXTENSIONS = new Set(['jpeg', 'jpg', 'png', 'gif', 'webp', 'avif', 'svg']);
 
-export const onRequestPost: PagesFunction<Env, any, PagesContextData> = async (context) => {
-    const admin = requireAdmin(context.data);
+export async function handleMediaUpload({ request, env, user }: HandlerContext): Promise<Response> {
+    const admin = requireAdmin(user);
     if (admin instanceof Response) return admin;
 
     let formData: FormData;
     try {
-        formData = await context.request.formData();
+        formData = await request.formData();
     } catch {
         return Response.json({ error: 'Invalid multipart upload request.' }, { status: 400 });
     }
@@ -73,18 +73,81 @@ export const onRequestPost: PagesFunction<Env, any, PagesContextData> = async (c
     const randomPart = crypto.randomUUID().replace(/-/g, '').slice(0, 10);
     const filename = `${Date.now()}_${randomPart}.${ext}`;
 
-    await context.env.DB.prepare(
+    await env.DB.prepare(
         'INSERT INTO media_assets (filename, content_type, size_bytes, data) VALUES (?, ?, ?, ?)'
     )
         .bind(filename, resolvedContentType, bytes.byteLength, bytes)
         .run();
 
-    const url = `/uploads/${filename}`;
-
     return Response.json({
         success: true,
-        url,
+        url: `/uploads/${filename}`,
         filename,
         message: 'Picture uploaded successfully.',
     });
-};
+}
+
+export async function handleMediaDelete({ request, env, user }: HandlerContext): Promise<Response> {
+    const admin = requireAdmin(user);
+    if (admin instanceof Response) return admin;
+
+    const body = await readBody(request);
+    const url = typeof body.url === 'string' ? body.url.trim() : '';
+
+    if (!url || !url.includes('/uploads/')) {
+        return Response.json({ success: false, message: 'File not found or cannot be removed.' }, { status: 404 });
+    }
+
+    const after = url.split('/uploads/')[1] || '';
+    const filename = after.replace(/^[/\\]+/, '').split(/[?#]/)[0];
+    if (!filename || filename.includes('..') || filename.includes('/')) {
+        return Response.json({ success: false, message: 'Invalid file reference.' }, { status: 403 });
+    }
+
+    const result = await env.DB.prepare('DELETE FROM media_assets WHERE filename = ?')
+        .bind(filename)
+        .run();
+
+    if ((result.meta?.changes ?? 0) > 0) {
+        return Response.json({ success: true, message: 'Picture removed successfully.' });
+    }
+
+    return Response.json({ success: false, message: 'File not found or cannot be removed.' }, { status: 404 });
+}
+
+export async function handleServeUpload(
+    request: Request,
+    env: Env,
+    filename: string
+): Promise<Response> {
+    if (!filename || filename.includes('..') || filename.includes('/')) {
+        return new Response('Not Found', { status: 404 });
+    }
+
+    const asset = await env.DB.prepare(
+        'SELECT content_type, data FROM media_assets WHERE filename = ?'
+    )
+        .bind(filename)
+        .first<{ content_type: string; data: ArrayBuffer | number[] }>();
+
+    if (!asset) {
+        return env.ASSETS.fetch(request);
+    }
+
+    const body =
+        asset.data instanceof ArrayBuffer
+            ? asset.data
+            : new Uint8Array(asset.data as number[]).buffer;
+
+    const headers: Record<string, string> = {
+        'Content-Type': asset.content_type || 'application/octet-stream',
+        'Cache-Control': 'public, max-age=31536000, immutable',
+        'X-Content-Type-Options': 'nosniff',
+    };
+
+    if (asset.content_type === 'image/svg+xml') {
+        headers['Content-Security-Policy'] = "default-src 'none'; style-src 'unsafe-inline'";
+    }
+
+    return new Response(body, { status: 200, headers });
+}

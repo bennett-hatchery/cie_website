@@ -1,12 +1,36 @@
-import bcrypt from 'bcryptjs';
 import { AuthUser, Env } from './types';
 
 export const SESSION_COOKIE_NAME = 'cie_session';
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
+const PBKDF2_ITERATIONS = 30000;
 
 interface SessionPayload {
     uid: number;
     exp: number;
+}
+
+function toHex(bytes: Uint8Array): string {
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function fromHex(hex: string): Uint8Array | null {
+    if (hex.length % 2 !== 0) return null;
+    const out = new Uint8Array(hex.length / 2);
+    for (let i = 0; i < out.length; i++) {
+        const byte = Number.parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+        if (Number.isNaN(byte)) return null;
+        out[i] = byte;
+    }
+    return out;
+}
+
+function constantTimeEqual(a: Uint8Array, b: Uint8Array): boolean {
+    if (a.length !== b.length) return false;
+    let diff = 0;
+    for (let i = 0; i < a.length; i++) {
+        diff |= a[i] ^ b[i];
+    }
+    return diff === 0;
 }
 
 function toBase64Url(bytes: Uint8Array): string {
@@ -53,7 +77,7 @@ export function getSessionSecret(env: Env, requestUrl?: string): string | null {
                 return 'local-dev-only-session-secret-change-in-prod';
             }
         } catch {
-            // ignore invalid URL
+            // ignore
         }
     }
     return null;
@@ -143,13 +167,48 @@ export function buildLogoutCookie(requestUrl: string): string {
         .join('; ');
 }
 
-export async function verifyPassword(plain: string, storedHash: string): Promise<boolean> {
-    const normalized = storedHash.startsWith('$2y$') ? `$2b$${storedHash.slice(4)}` : storedHash;
-    return bcrypt.compare(plain, normalized);
+async function derivePbkdf2(password: string, salt: Uint8Array, iterations: number): Promise<Uint8Array> {
+    const keyMaterial = await crypto.subtle.importKey(
+        'raw',
+        new TextEncoder().encode(password),
+        'PBKDF2',
+        false,
+        ['deriveBits']
+    );
+    const bits = await crypto.subtle.deriveBits(
+        {
+            name: 'PBKDF2',
+            salt: salt.buffer as ArrayBuffer,
+            iterations,
+            hash: 'SHA-256',
+        },
+        keyMaterial,
+        256
+    );
+    return new Uint8Array(bits);
 }
 
 export async function hashPassword(plain: string): Promise<string> {
-    return bcrypt.hash(plain, 10);
+    const salt = new Uint8Array(16);
+    crypto.getRandomValues(salt);
+    const derived = await derivePbkdf2(plain, salt, PBKDF2_ITERATIONS);
+    return `$pbkdf2-sha256$${PBKDF2_ITERATIONS}$${toHex(salt)}$${toHex(derived)}`;
+}
+
+export async function verifyPassword(plain: string, storedHash: string): Promise<boolean> {
+    if (!storedHash.startsWith('$pbkdf2-sha256$')) {
+        return false;
+    }
+    const parts = storedHash.split('$');
+    if (parts.length !== 5) return false;
+    const iterations = Number.parseInt(parts[2], 10);
+    const salt = fromHex(parts[3]);
+    const expected = fromHex(parts[4]);
+    if (!Number.isFinite(iterations) || iterations < 1000 || iterations > 100000 || !salt || !expected) {
+        return false;
+    }
+    const actual = await derivePbkdf2(plain, salt, iterations);
+    return constantTimeEqual(actual, expected);
 }
 
 export async function getAuthenticatedUser(request: Request, env: Env): Promise<AuthUser | null> {

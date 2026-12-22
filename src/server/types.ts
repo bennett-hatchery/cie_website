@@ -1,5 +1,6 @@
 export interface Env {
     DB: D1Database;
+    ASSETS: Fetcher;
     SESSION_SECRET?: string;
     BHIMS_BASE_URLS?: string;
     ADMIN_EMAIL?: string;
@@ -15,7 +16,9 @@ export interface AuthUser {
     email_verified_at: string | null;
 }
 
-export type PagesContextData = {
+export interface HandlerContext {
+    request: Request;
+    env: Env;
     user: AuthUser | null;
-    [key: string]: unknown;
-};
+    id?: number;
+}
