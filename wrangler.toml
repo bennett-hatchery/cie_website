@@ -29,7 +29,7 @@ run_worker_first = [
 [[d1_databases]]
 binding = "DB"
 database_name = "cie-website-db"
-database_id = "d3bc3003-4aff-4ef6-b393-2de5cf1c6f48"
+database_id = "8bc1abd9-71f1-4883-9e0d-ed3e99f97279"
 migrations_dir = "migrations"
 
 [vars]
